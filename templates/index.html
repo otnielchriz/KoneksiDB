@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Database System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .icon-header {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-title i {
+            color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        select, input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+            padding: 6px 12px;
+            width: auto;
+            margin: 2px;
+        }
+
+        .btn-danger:hover {
+            background: #ee5a6f;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: #ffa502;
+            color: white;
+            padding: 6px 12px;
+            width: auto;
+            margin: 2px;
+        }
+
+        .btn-warning:hover {
+            background: #ffb520;
+            transform: translateY(-1px);
+        }
+
+        /* Table Section */
+        .table-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .table-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-title i {
+            color: #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-content h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="icon-header">
+            <i class="fas fa-database"></i>
+        </div>
+        <h1>Distributed Database System</h1>
+        <p>CRUD Management System untuk Multiple Database</p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+        <div class="form-title">
+            <i class="fas fa-sliders-h"></i>
+            Pilih Database dan Tabel
+        </div>
+        <form method="POST" id="selectForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="database">Database:</label>
+                    <select id="database" name="db" onchange="document.getElementById('selectForm').submit()">
+                        <option value="">-- Pilih Database --</option>
+                        {% for db in databases %}
+                        <option value="{{ db }}" {% if selected_db == db %}selected{% endif %}>{{ db }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="table">Tabel:</label>
+                    <select id="table" name="table" onchange="document.getElementById('selectForm').submit()">
+                        <option value="">-- Pilih Tabel --</option>
+                        {% for t in tables %}
+                        <option value="{{ t }}" {% if selected_table == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    {% if selected_db and selected_table %}
+        <!-- Add Data Form -->
+        <div class="form-section">
+            <div class="form-title">
+                <i class="fas fa-plus-circle"></i>
+                Tambah Data Baru
+            </div>
+            <form method="POST" action="/add">
+                <input type="hidden" name="db" value="{{ selected_db }}">
+                <input type="hidden" name="table" value="{{ selected_table }}">
+
+                <div class="form-row">
+                    {% if selected_table == "Mahasiswa" %}
+                        <div class="form-group">
+                            <label for="NIM">NIM:</label>
+                            <input type="text" id="NIM" name="NIM" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Nama">Nama:</label>
+                            <input type="text" id="Nama" name="Nama" required>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="Alamat">Alamat:</label>
+                            <input type="text" id="Alamat" name="Alamat" required>
+                        </div>
+
+                    {% elif selected_table == "DOSEN" %}
+                        <div class="form-group">
+                            <label for="NIP">NIP:</label>
+                            <input type="text" id="NIP" name="NIP" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Nama">Nama:</label>
+                            <input type="text" id="Nama" name="Nama" required>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="Alamat">Alamat:</label>
+                            <input type="text" id="Alamat" name="Alamat" required>
+                        </div>
+
+                    {% elif selected_table == "MATKUL" %}
+                        <div class="form-group">
+                            <label for="KodeMK">Kode MK:</label>
+                            <input type="text" id="KodeMK" name="KodeMK" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="NamaMK">Nama MK:</label>
+                            <input type="text" id="NamaMK" name="NamaMK" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="SKS">SKS:</label>
+                            <input type="number" id="SKS" name="SKS" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Semester">Semester:</label>
+                            <input type="number" id="Semester" name="Semester" required>
+                        </div>
+
+                    {% elif selected_table == "KULIAH" %}
+                        <div class="form-group">
+                            <label for="NIM">NIM:</label>
+                            <input type="text" id="NIM" name="NIM" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="NIP">NIP:</label>
+                            <input type="text" id="NIP" name="NIP" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="KodeMK">Kode MK:</label>
+                            <input type="text" id="KodeMK" name="KodeMK" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Nilai">Nilai:</label>
+                            <input type="number" id="Nilai" name="Nilai" step="0.01" required>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-search">
+                        <i class="fas fa-save"></i> Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Data Table Section -->
+        {% if data %}
+        <div class="table-section">
+            <div class="table-title">
+                <i class="fas fa-table"></i>
+                Data {{ selected_table }} ({{ data|length }} records)
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            {% for col in columns %}
+                            <th>{{ col }}</th>
+                            {% endfor %}
+                            <th style="text-align: center; width: 200px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr>
+                            {% for item in row %}
+                            <td>{{ item }}</td>
+                            {% endfor %}
+                            <td style="text-align: center;">
+                                <div class="action-buttons">
+                                    <button class="btn-warning" onclick="openEditModal('{{ row[0] }}', {{ loop.index0 }})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <form method="POST" action="/delete" style="display: inline;">
+                                        <input type="hidden" name="db" value="{{ selected_db }}">
+                                        <input type="hidden" name="table" value="{{ selected_table }}">
+                                        <input type="hidden" name="pk_value" value="{{ row[0] }}">
+                                        <button type="submit" class="btn-danger" onclick="return confirm('Yakin hapus data ini?')">
+                                            <i class="fas fa-trash"></i> Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="table-section">
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p><strong>Tidak ada data</strong></p>
+                <p>Tambahkan data baru menggunakan form di atas</p>
+            </div>
+        </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+<!-- Modal Edit Data -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditModal()">&times;</span>
+        <h3><i class="fas fa-edit"></i> Edit Data</h3>
+        <form method="POST" action="/update" id="editForm">
+            <input type="hidden" name="db" value="{{ selected_db }}">
+            <input type="hidden" name="table" value="{{ selected_table }}">
+            <input type="hidden" name="pk_value" id="pkValue">
+
+            {% if selected_table == "Mahasiswa" %}
+                <div class="form-group">
+                    <label for="editNIM">NIM:</label>
+                    <input type="text" id="editNIM" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editNama">Nama:</label>
+                    <input type="text" name="Nama" id="editNama" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAlamat">Alamat:</label>
+                    <input type="text" name="Alamat" id="editAlamat" required>
+                </div>
+
+            {% elif selected_table == "DOSEN" %}
+                <div class="form-group">
+                    <label for="editNIP">NIP:</label>
+                    <input type="text" id="editNIP" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editNama">Nama:</label>
+                    <input type="text" name="Nama" id="editNama" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAlamat">Alamat:</label>
+                    <input type="text" name="Alamat" id="editAlamat" required>
+                </div>
+
+            {% elif selected_table == "MATKUL" %}
+                <div class="form-group">
+                    <label for="editKodeMK">Kode MK:</label>
+                    <input type="text" id="editKodeMK" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editNamaMK">Nama MK:</label>
+                    <input type="text" name="NamaMK" id="editNamaMK" required>
+                </div>
+                <div class="form-group">
+                    <label for="editSKS">SKS:</label>
+                    <input type="number" name="SKS" id="editSKS" required>
+                </div>
+                <div class="form-group">
+                    <label for="editSemester">Semester:</label>
+                    <input type="number" name="Semester" id="editSemester" required>
+                </div>
+
+            {% elif selected_table == "KULIAH" %}
+                <div class="form-group">
+                    <label for="editID">ID:</label>
+                    <input type="text" id="editID" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editNIM">NIM:</label>
+                    <input type="text" name="NIM" id="editNIM" required>
+                </div>
+                <div class="form-group">
+                    <label for="editNIP">NIP:</label>
+                    <input type="text" name="NIP" id="editNIP" required>
+                </div>
+                <div class="form-group">
+                    <label for="editKodeMK">Kode MK:</label>
+                    <input type="text" name="KodeMK" id="editKodeMK" required>
+                </div>
+                <div class="form-group">
+                    <label for="editNilai">Nilai:</label>
+                    <input type="number" step="0.01" name="Nilai" id="editNilai" required>
+                </div>
+            {% endif %}
+
+            <div class="modal-buttons">
+                <button type="submit" class="btn-search">
+                    <i class="fas fa-save"></i> Update
+                </button>
+                <button type="button" onclick="closeEditModal()" style="background: #6c757d; color: white;">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openEditModal(pkValue, rowIndex) {
+        const table = document.querySelector('table');
+        if (!table) return;
+        
+        const row = table.rows[rowIndex + 1]; // +1 karena header
+        if (!row) return;
+
+        document.getElementById('pkValue').value = pkValue;
+
+        // Extract data dari tabel
+        const tableSelect = "{{ selected_table }}";
+        const cells = row.cells;
+        let cellIndex = 0;
+
+        if (tableSelect === "Mahasiswa") {
+            document.getElementById('editNIM').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editNama').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editAlamat').value = cells[cellIndex++].textContent.trim();
+        } else if (tableSelect === "DOSEN") {
+            document.getElementById('editNIP').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editNama').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editAlamat').value = cells[cellIndex++].textContent.trim();
+        } else if (tableSelect === "MATKUL") {
+            document.getElementById('editKodeMK').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editNamaMK').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editSKS').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editSemester').value = cells[cellIndex++].textContent.trim();
+        } else if (tableSelect === "KULIAH") {
+            document.getElementById('editID').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editNIM').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editNIP').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editKodeMK').value = cells[cellIndex++].textContent.trim();
+            document.getElementById('editNilai').value = cells[cellIndex++].textContent.trim();
+        }
+
+        document.getElementById('editModal').style.display = 'block';
+    }
+
+    function closeEditModal() {
+        document.getElementById('editModal').style.display = 'none';
+    }
+
+    // Close modal ketika klik di luar
+    window.onclick = function(event) {
+        const modal = document.getElementById('editModal');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    // Close modal dengan tombol Escape
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeEditModal();
+        }
+    });
+</script>
+
+</body>
+</html>
